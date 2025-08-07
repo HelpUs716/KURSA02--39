@@ -1,0 +1,32 @@
+﻿<Window x:Class="KURSA02.Views.FiltWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Фильтры" Height="300" Width="400" ResizeMode="NoResize">
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Дата оплаты от:" Grid.Row="0" Margin="0,0,0,5"/>
+        <DatePicker SelectedDate="{Binding StartDate}" Grid.Row="1" Margin="0,0,0,15"/>
+
+        <TextBlock Text="Дата оплаты до:" Grid.Row="2" Margin="0,0,0,5"/>
+        <DatePicker SelectedDate="{Binding EndDate}" Grid.Row="3" Margin="0,0,0,116"/>
+
+        <TextBlock Text="Город:" Grid.Row="3" Margin="0,27,0,91"/>
+        <TextBox Text="{Binding CityFilter}" Grid.Row="3" Margin="0,50,0,72"/>
+
+        <TextBlock Text="Гостиница:" Grid.Row="3" Margin="0,72,0,47"/>
+        <TextBox Text="{Binding HotelFilter}" Grid.Row="3" Margin="0,96,0,18"/>
+
+        <StackPanel Orientation="Horizontal" Grid.Row="6" HorizontalAlignment="Right">
+            <Button Content="Применить" Click="ApplyFilter_Click" Width="100" Margin="5" />
+            <Button Content="Закрыть" Click="Button_Click_Cancel"  Width="100" Margin="5" />
+        </StackPanel>
+    </Grid>
+</Window>
